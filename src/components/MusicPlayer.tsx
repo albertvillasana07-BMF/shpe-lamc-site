@@ -82,76 +82,78 @@ export default function MusicPlayer() {
   }
 
   return (
-    <div className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-auto md:right-[calc(max(1rem,50vw-35rem)+4.25rem)] md:top-[17px] md:z-[55] ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
-      <div className={`on-dark flex items-center gap-2 rounded-full bg-navy p-1 text-white shadow-lg ring-1 ring-white/10 ${playing ? "pr-3" : ""}`}>
-        <button
-          type="button"
-          onClick={toggle}
-          title={playing ? "Pause music" : "Turn on the vibes"}
-          className={`group relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-bold ${
-            playing ? "bg-orange-bright text-navy" : "bg-white/10 hover:bg-white/20"
-          }`}
-        >
-          {glow && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 animate-ping rounded-full bg-orange-bright/60"
-            />
-          )}
-          {playing ? (
-            <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
-              {[0, 1, 2].map((b) => (
-                <span
-                  key={b}
-                  className="w-[3px] rounded-sm bg-navy"
-                  style={{ animation: `shpe-eq 0.9s ${b * 0.15}s ease-in-out infinite`, height: "100%" }}
-                />
-              ))}
-            </span>
-          ) : (
-            <span aria-hidden="true">🎵</span>
-          )}
-          {/* Label only shows for first-time visitors, or on hover/focus, so the
-              button stays small and never covers games or forms */}
-          <span
-            className={`overflow-hidden whitespace-nowrap transition-all ${
-              glow ? "max-w-48" : "sr-only group-hover:not-sr-only group-focus-visible:not-sr-only group-hover:max-w-48"
+    <div role="region" aria-label="Music" className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-auto md:right-[calc(max(1rem,50vw-35rem)+4.25rem)] md:top-[17px] md:z-[55] nav:right-[max(1rem,50vw-39rem)] ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
+      <div className={`on-dark flex items-center gap-2 rounded-full bg-navy p-1 text-white shadow-lg ring-1 ring-white/10 ${playing ? "pr-3 nav:pr-1" : ""}`}>
+            <button
+            type="button"
+            onClick={toggle}
+            title={playing ? "Pause music" : "Turn on the vibes"}
+            className={`group relative flex h-10 min-w-10 items-center justify-center gap-2 rounded-full px-3 text-sm font-bold ${
+              playing ? "bg-orange-bright text-navy" : "bg-white/10 hover:bg-white/20"
             }`}
           >
-            {playing ? "Pause music" : "Turn on the vibes"}
-          </span>
-        </button>
-
-        {playing && (
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            className="text-xs font-semibold text-white/80 hover:text-white"
-          >
-            {open ? "Hide volume" : "Volume"}
+            {glow && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 animate-ping rounded-full bg-orange-bright/60"
+              />
+            )}
+            {playing ? (
+              <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
+                {[0, 1, 2].map((b) => (
+                  <span
+                    key={b}
+                    className="w-[3px] rounded-sm bg-navy"
+                    style={{ animation: `shpe-eq 0.9s ${b * 0.15}s ease-in-out infinite`, height: "100%" }}
+                  />
+                ))}
+              </span>
+            ) : (
+              <span aria-hidden="true">🎵</span>
+            )}
+            {/* Label only shows for first-time visitors, or on hover/focus, so the
+                button stays small and never covers games or forms */}
+            <span
+              className={`overflow-hidden whitespace-nowrap transition-all ${
+                glow ? "max-w-48 nav:sr-only" : "sr-only max-nav:group-hover:not-sr-only max-nav:group-focus-visible:not-sr-only max-nav:group-hover:max-w-48"
+              }`}
+            >
+              {playing ? "Pause music" : "Turn on the vibes"}
+            </span>
           </button>
-        )}
-
-        {playing && open && (
-          <div className="flex items-center gap-2">
-            <label htmlFor={volId} className="sr-only">
-              Music volume
-            </label>
-            <input
-              id={volId}
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={volume}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setVolume(v);
-                player.current?.setVolume(v / 100);
-              }}
-              className="w-24 accent-[var(--orange-bright)]"
-            />
+  
+          {/* On wide screens the volume hangs below the button, so it never covers the menu */}
+          {playing && (
+            <div className="flex items-center gap-2 nav:absolute nav:right-0 nav:top-[60px] nav:rounded-full nav:bg-navy nav:px-4 nav:py-2.5 nav:shadow-lg nav:ring-1 nav:ring-white/20">
+          <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              className="text-xs font-semibold text-white/80 hover:text-white"
+            >
+              {open ? "Hide volume" : "Volume"}
+            </button>
+            {open && (
+              <div className="flex items-center gap-2">
+                <label htmlFor={volId} className="sr-only">
+                  Music volume
+                </label>
+                <input
+                  id={volId}
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={volume}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    setVolume(v);
+                    player.current?.setVolume(v / 100);
+                  }}
+                  className="w-24 accent-[var(--orange-bright)]"
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -1,0 +1,46 @@
+/* Menu motion. Quick on the way in, quicker on the way out, and it can be
+   interrupted at any point. "Reduce motion" in globals.css turns it all off. */
+.nav { --out: cubic-bezier(0.23, 1, 0.32, 1); --drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+
+.press { transition: scale 160ms var(--out), color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.press:active { scale: 0.96; }
+
+/* Dropdowns grow out of the button they belong to */
+.drop {
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.97); transform-origin: var(--from, 50%) top;
+  transition: opacity 120ms ease, transform 120ms var(--out), visibility 0s 120ms;
+}
+.drop[data-open="true"] {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 180ms var(--out), transform 200ms var(--out), visibility 0s;
+}
+/* Sliding from one dropdown to the next, or using the keyboard: no waiting */
+.instant .drop { transition: none; }
+.instant .chevron { transition: none; }
+
+.chevron { transition: rotate 200ms var(--out); }
+[aria-expanded="true"] > .chevron { rotate: 180deg; }
+
+/* Three lines close together, then cross into an X. Going back runs in reverse. */
+.bar { position: absolute; left: 0; width: 24px; height: 2.5px; border-radius: 2px; background: #fff; }
+.line { transition: translate 150ms var(--out) 130ms, rotate 170ms var(--out), opacity 0s 130ms; }
+.top { top: 2px; }
+.mid { top: 9px; }
+.low { top: 16px; }
+[aria-expanded="true"] .line { transition: translate 150ms var(--out), rotate 220ms var(--out) 130ms, opacity 0s 130ms; }
+[aria-expanded="true"] .top { translate: 0 7px; rotate: 45deg; }
+[aria-expanded="true"] .mid { opacity: 0; }
+[aria-expanded="true"] .low { translate: 0 -7px; rotate: -45deg; }
+
+/* Phone and tablet menu slides down from under the header */
+.sheet {
+  opacity: 0; visibility: hidden; transform: translateY(-12px);
+  transition: opacity 140ms ease, transform 160ms var(--out), visibility 0s 160ms;
+}
+.sheet[data-open="true"] {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 200ms ease, transform 300ms var(--drawer), visibility 0s;
+}
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows 180ms var(--out), opacity 120ms ease, visibility 0s 180ms; }
+.fold[data-open="true"] { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows 240ms var(--out), opacity 200ms ease, visibility 0s; }
+.fold > * { overflow: hidden; min-height: 0; }

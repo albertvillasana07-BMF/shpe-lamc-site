@@ -23,6 +23,11 @@
   --field-border: #6b7a99;
 }
 
+/* Screen width where the full menu fits across the header */
+@theme {
+  --breakpoint-nav: 71rem;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -68,6 +73,12 @@ h1, h2, h3, h4,
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+/* Buttons give a little when you press them */
+@layer base {
+  button, a.rounded-full { transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+  button:active, a.rounded-full:active { scale: 0.97; }
 }
 
 /* ---------- Accessibility ---------- */
