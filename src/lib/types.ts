@@ -144,3 +144,27 @@ export type EventSuggestionRow = {
   status: "pending" | "approved" | "dismissed";
   found_at: string;
 };
+
+export type InternApplicationRow = {
+  id: string;
+  full_name: string;
+  email: string;
+  major: string | null;
+  first_choice: string;
+  second_choice: string | null;
+  why: string;
+  status: "new" | "interview" | "picked" | "not-picked";
+  created_at: string;
+};
+
+export type InternRow = {
+  role: string;
+  first_name: string | null;
+  full_name: string | null;
+  major: string | null;
+  project: string | null;
+  linkedin_url: string | null;
+  photo_url: string | null;
+  is_live: boolean;
+  updated_at: string;
+};

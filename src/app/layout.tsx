@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MusicPlayer from "@/components/MusicPlayer";
 import MobileTabBar from "@/components/MobileTabBar";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: {
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MusicPlayer />
         <MobileTabBar />
+        <ScrollReveal />
       </body>
     </html>
   );

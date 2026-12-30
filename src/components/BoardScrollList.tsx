@@ -1,5 +1,6 @@
 import type { BoardMemberRow } from "@/lib/types";
 import SnapScrollList from "@/components/SnapScrollList";
+import { externalUrl } from "@/lib/externalUrl";
 
 export default function BoardScrollList({ rows }: { rows: BoardMemberRow[] }) {
   return (
@@ -32,9 +33,9 @@ export default function BoardScrollList({ rows }: { rows: BoardMemberRow[] }) {
             <h3 className="text-lg text-orange">{m.full_name}</h3>
             {m.role && <p className="text-base font-semibold text-navy">{m.role}</p>}
             {m.about_me && <p className="mt-1 text-sm leading-snug text-navy/80">{m.about_me}</p>}
-            {m.linkedin_url && (
+            {externalUrl(m.linkedin_url) && (
               <a
-                href={m.linkedin_url}
+                href={externalUrl(m.linkedin_url)!}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 text-sm font-bold text-orange underline-offset-2 hover:underline"

@@ -4,7 +4,9 @@ import PhotoSlideshow from "@/components/PhotoSlideshow";
 import OurStory from "@/components/OurStory";
 import ShpeText from "@/components/ShpeText";
 import DisciplineBar from "@/components/DisciplineBar";
+import BlockStack from "@/components/internshpe/BlockStack";
 import { createPublicClient } from "@/lib/supabase/public";
+import { INTERNSHPE } from "@/lib/internshpe";
 import type { HomeHighlightRow, SiteSettings, SlideshowPhotoRow } from "@/lib/types";
 
 // Cached and rebuilt at most every 60 minutes, or right away when an admin saves a change.
@@ -117,6 +119,30 @@ export default async function HomePage() {
       {/* Photo slideshow */}
       <section className="px-4">
         <PhotoSlideshow photos={slidePhotos} />
+      </section>
+
+      {/* InternSHPE */}
+      <section className="on-dark blueprint mt-10 overflow-hidden text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-12 md:grid-cols-2">
+          <div data-reveal>
+            <h2 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
+              Intern<span className="text-orange-bright">SHPE</span>
+            </h2>
+            <p className="mt-3 text-2xl font-bold">Learn to run it by running it.</p>
+            <p className="mt-3 max-w-md text-lg text-[#dbe3f2]">
+              Our spring leadership internship. Six roles, three months. Apply by {INTERNSHPE.closesLabel}.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/internshpe" className="rounded-full bg-white px-6 py-3 font-bold text-navy hover:opacity-90">
+                See open roles
+              </Link>
+              <Link href="/internshpe/meet" className="rounded-full border-2 border-white/70 px-6 py-3 font-bold text-white hover:bg-white/10">
+                Meet the InternSHPEs
+              </Link>
+            </div>
+          </div>
+          <BlockStack floor="#0D2C6B" line="#3E6DB5" />
+        </div>
       </section>
 
       {/* About */}

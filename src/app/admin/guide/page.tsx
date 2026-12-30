@@ -69,6 +69,24 @@ export default function AdminGuidePage() {
           </ul>
         </Step>
 
+        <Step title="InternSHPE">
+          <ul>
+            <li>
+              <Link href="/admin/intern-applications" className="font-semibold text-orange underline">Intern Applications</Link>:
+              read who applied, mark who gets an interview, and download the list.
+            </li>
+            <li>
+              <Link href="/admin/interns" className="font-semibold text-orange underline">InternSHPEs</Link>:
+              once you pick someone, add their info and check <strong>Show them on the page</strong>.
+              Until then their badge says &ldquo;Could be you.&rdquo;
+            </li>
+            <li>
+              The dates are in the code, in <strong>src/lib/internshpe.ts</strong>. Update them every
+              year. The form opens and closes by itself on those days.
+            </li>
+          </ul>
+        </Step>
+
         <Step title="Games and leaderboards">
           <ul>
             <li>
@@ -119,8 +137,8 @@ export default function AdminGuidePage() {
         <Step title="Email alerts">
           <ul>
             <li>
-              The board inbox gets an email when someone joins, when a sponsor fills
-              out the sponsor form, and a Monday reminder to import LAMC events.
+              The board inbox gets an email when someone joins, when someone applies for
+              InternSHPE, when a sponsor fills out the sponsor form, and a Monday reminder to import LAMC events.
             </li>
             <li>
               To change which inbox gets alerts, update <strong>NOTIFY_EMAIL</strong> in

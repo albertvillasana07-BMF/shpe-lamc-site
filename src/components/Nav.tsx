@@ -12,6 +12,8 @@ const ArcadeModal = dynamic(() => import("@/components/games/ArcadeModal"), { ss
 const links = [
   { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
+  { href: "/internshpe", label: "InternSHPE" },
+  { href: "/internshpe/meet", label: "Meet the InternSHPEs" },
   { href: "/join", label: "Join" },
   { href: "/resources", label: "Resources" },
   { href: "/sponsors", label: "Sponsors" },
@@ -112,7 +114,9 @@ export default function Nav() {
       >
         <ul className="mx-auto max-w-6xl px-4 py-2">
           {links.map((l) => {
-            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+            // "/" and "/internshpe" have other pages under them, so they need an exact match
+            const active =
+              l.href === "/" || l.href === "/internshpe" ? pathname === l.href : pathname.startsWith(l.href);
             return (
               <li key={l.href} className="border-b border-white/10 last:border-b-0">
                 <Link

@@ -6,6 +6,8 @@ const links = [
   { href: "/admin/events", label: "Events" },
   { href: "/admin/members", label: "Members" },
   { href: "/admin/board", label: "Board" },
+  { href: "/admin/intern-applications", label: "Intern Applications" },
+  { href: "/admin/interns", label: "InternSHPEs" },
   { href: "/admin/home-highlights", label: "Homepage" },
   { href: "/admin/slideshow", label: "Slideshow" },
   { href: "/admin/settings", label: "Site Content" },
