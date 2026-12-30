@@ -12,12 +12,12 @@ export default async function LoginPage({
   const error = typeof params.error === "string" ? params.error : null;
 
   return (
-    <div>
+    <div className="-mb-16 bg-[#001433] pb-24">
       <PageHeader title="Board Login" subtitle="Sign in to the SHPE LAMC admin dashboard." />
       <div className="mx-auto max-w-md px-4 py-12">
-        <form action={login} className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-8 shadow-sm">
+        <form action={login} className="flex flex-col gap-4 rounded-[28px] bg-white p-8">
           {error && (
-            <p className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
+            <p role="alert" className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
               {error}
             </p>
           )}
@@ -27,7 +27,7 @@ export default async function LoginPage({
               type="email"
               name="email"
               required
-              className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+              className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm font-semibold text-navy">
@@ -36,10 +36,10 @@ export default async function LoginPage({
               type="password"
               name="password"
               required
-              className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+              className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
             />
           </label>
-          <Link href="/login/forgot-password" className="-mt-2 text-right text-xs font-bold text-teal">
+          <Link href="/login/forgot-password" className="-mt-2 text-right text-sm font-bold underline text-teal">
             Forgot password?
           </Link>
           <button
@@ -50,7 +50,7 @@ export default async function LoginPage({
           </button>
           <p className="text-center text-sm text-navy/70">
             New board member?{" "}
-            <Link href="/signup" className="font-bold text-teal">
+            <Link href="/signup" className="font-bold text-teal underline">
               Create an account
             </Link>
           </p>

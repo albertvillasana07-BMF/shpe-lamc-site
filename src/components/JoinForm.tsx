@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
 import { signupMember } from "../app/join/actions";
-import ShpeText from "@/components/ShpeText";
+import { darkField, orangeButton } from "@/components/ui";
 
-const field = "rounded-lg border px-4 py-3 text-navy";
-const label = "flex flex-col gap-1 text-sm font-semibold text-navy";
+const field = darkField;
+const label = "block font-semibold text-white";
 
 export default function JoinForm() {
   const [state, formAction, pending] = useActionState(signupMember, {
@@ -19,16 +19,23 @@ export default function JoinForm() {
     if (state.ok) successRef.current?.focus();
   }, [state.ok]);
 
+  // Sending it this way keeps what they typed if there's a mistake to fix
+  function send(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
+  }
+
   if (state.ok) {
     return (
       <div
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-2xl bg-teal/10 p-6 text-center"
+        className="rounded-2xl bg-[#146E6E] p-6 text-white"
       >
-        <p className="font-bold text-teal">You&apos;re on the list!</p>
-        <p className="mt-1 text-sm text-navy/80">
+        <p className="text-2xl font-bold">You&apos;re on the list!</p>
+        <p className="mt-1">
           Welcome to <span className="font-shpe">SHPE</span> LAMC. Keep an eye on your
           email for next steps.
         </p>
@@ -37,8 +44,8 @@ export default function JoinForm() {
   }
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <p className="text-xs text-navy/70">
+    <form action={formAction} onSubmit={send} className="flex flex-col gap-5">
+      <p>
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">required</span> are required.
       </p>
@@ -74,20 +81,20 @@ export default function JoinForm() {
           Student ID <span aria-hidden="true">*</span>
         </span>
         <input name="student_id" required inputMode="numeric" autoComplete="off" aria-describedby="sid-help" className={field} />
-        <span id="sid-help" className="text-xs font-normal text-navy/70">
+        <span id="sid-help" className="mt-1.5 block font-normal text-[#C9D8EC]">
           You&apos;ll also use this with your email to sign in to the SHPE Arcade leaderboards.
         </span>
       </label>
       {state.error && (
-        <p id="join-error" role="alert" className="text-sm font-semibold text-pink">
+        <p id="join-error" role="alert" className="rounded-xl bg-[#FFE3D9] px-4 py-3 font-semibold text-[#7E2A11]">
           {state.error}
         </p>
       )}
       <button
         disabled={pending}
-        className="rounded-full bg-orange px-6 py-3 text-sm font-bold text-white shadow hover:opacity-90 disabled:opacity-60"
+        className={`${orangeButton} justify-self-start self-start`}
       >
-        {pending ? "Joining…" : <ShpeText>Join SHPE LAMC</ShpeText>}
+        {pending ? "Joining…" : "Join SHPE LAMC"}
       </button>
     </form>
   );

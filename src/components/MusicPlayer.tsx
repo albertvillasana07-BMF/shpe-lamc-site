@@ -82,7 +82,7 @@ export default function MusicPlayer() {
   }
 
   return (
-    <div role="region" aria-label="Music" className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-auto md:right-[calc(max(1rem,50vw-35rem)+4.25rem)] md:top-[17px] md:z-[55] nav:right-[max(1rem,50vw-39rem)] ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
+    <div role="region" aria-label="Music" className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-auto md:right-[calc(max(1rem,50%-35rem)+4.25rem)] md:top-[17px] md:z-[55] nav:right-[max(1rem,50%-39rem)] ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
       <div className={`on-dark flex items-center gap-2 rounded-full bg-navy p-1 text-white shadow-lg ring-1 ring-white/10 ${playing ? "pr-3 nav:pr-1" : ""}`}>
             <button
             type="button"

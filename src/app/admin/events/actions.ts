@@ -1,7 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { todayInLA } from "@/lib/dates";
+import type { EventSuggestionRow } from "@/lib/types";
 import { createClient } from "@/lib/supabase/server";
+import { tidyTitle } from "@/lib/tidyEvents";
 import { syncLamcEvents } from "@/lib/lamcEvents";
 
 function eventFields(formData: FormData) {
@@ -62,6 +65,24 @@ export async function approveSuggestion(formData: FormData) {
       .update({ status: "approved" })
       .eq("id", String(formData.get("suggestion_id")));
   }
+  refresh();
+}
+
+/** Posts every suggestion that hasn't happened yet, with the titles cleaned up */
+export async function approveAllSuggestions() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data } = await supabase.from("event_suggestions").select("*").eq("status", "pending").gte("event_date", todayInLA());
+  const rows = (data ?? []) as EventSuggestionRow[];
+  if (rows.length === 0) return;
+
+  const { error } = await supabase.from("events").insert(
+    rows.map((s) => {
+      const { title, time } = tidyTitle(s.title, s.event_time);
+      return { title, description: s.description, event_date: s.event_date, event_time: time || null, location: s.location, link_url: s.source_url, created_by: user?.id ?? null };
+    })
+  );
+  if (!error) await supabase.from("event_suggestions").update({ status: "approved" }).in("id", rows.map((s) => s.id));
   refresh();
 }
 

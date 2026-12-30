@@ -25,7 +25,7 @@
 
 /* Screen width where the full menu fits across the header */
 @theme {
-  --breakpoint-nav: 71rem;
+  --breakpoint-nav: 72rem;
 }
 
 @theme inline {

@@ -13,29 +13,29 @@ export default async function ForgotPasswordPage({
   const sent = params.sent === "1";
 
   return (
-    <div>
+    <div className="-mb-16 bg-[#001433] pb-24">
       <PageHeader
         title="Reset your password"
         subtitle="We'll email you a link to set a new password."
       />
       <div className="mx-auto max-w-md px-4 py-12">
         {sent ? (
-          <div className="rounded-2xl border border-black/5 bg-white p-8 text-center shadow-sm">
+          <div className="rounded-[28px] bg-white p-8 text-center">
             <p className="text-sm font-semibold text-navy">
               If that email has an account, a reset link is on its way. Check
               your inbox (and spam folder).
             </p>
-            <Link href="/login" className="mt-4 inline-block text-sm font-bold text-teal">
+            <Link href="/login" className="mt-4 inline-block text-sm font-bold text-teal underline">
               Back to login
             </Link>
           </div>
         ) : (
           <form
             action={requestPasswordReset}
-            className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-8 shadow-sm"
+            className="flex flex-col gap-4 rounded-[28px] bg-white p-8"
           >
             {error && (
-              <p className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
+              <p role="alert" className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
                 {error}
               </p>
             )}
@@ -45,7 +45,7 @@ export default async function ForgotPasswordPage({
                 type="email"
                 name="email"
                 required
-                className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+                className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
               />
             </label>
             <button
@@ -55,7 +55,7 @@ export default async function ForgotPasswordPage({
               Send reset link
             </button>
             <p className="text-center text-sm text-navy/70">
-              <Link href="/login" className="font-bold text-teal">
+              <Link href="/login" className="font-bold text-teal underline">
                 Back to login
               </Link>
             </p>

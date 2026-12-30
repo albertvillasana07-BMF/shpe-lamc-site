@@ -23,10 +23,10 @@ export default async function PendingPage() {
   if (profile?.role === "admin") redirect("/admin");
 
   return (
-    <div>
+    <div className="-mb-16 bg-[#001433] pb-24">
       <PageHeader title="Almost There" />
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <div className="rounded-2xl border border-black/5 bg-white p-8 shadow-sm">
+        <div className="rounded-[28px] bg-white p-8">
           <p className="text-lg font-semibold text-navy">
             Your account is created and waiting on approval.
           </p>

@@ -58,6 +58,21 @@ export type ScholarshipRow = {
   link: string | null;
   created_at: string;
   amount: string | null;
+  // Added in migration 008
+  opens?: string | null;
+  repeats_yearly?: boolean;
+  eligibility?: string | null;
+  tags?: string[];
+};
+
+export type ScholarshipCheckRow = {
+  scholarship_id: string;
+  checked_at: string;
+  ok: boolean;
+  found_opens: string | null;
+  found_deadline: string | null;
+  snippet: string | null;
+  ignored: boolean;
 };
 
 export type MemberRow = {

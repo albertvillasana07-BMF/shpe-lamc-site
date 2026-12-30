@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
+import { darkField, orangeButton } from "@/components/ui";
 import { submitSponsorInquiry } from "./actions";
 
-const field = "rounded-lg border px-4 py-3 text-navy";
-const label = "flex flex-col gap-1 text-sm font-semibold text-navy";
+const field = darkField;
+const label = "block font-semibold text-white";
 
 export default function SponsorApplyForm() {
   const [state, formAction, pending] = useActionState(submitSponsorInquiry, {
@@ -17,11 +18,18 @@ export default function SponsorApplyForm() {
     if (state.ok) successRef.current?.focus();
   }, [state.ok]);
 
+  // Sending it this way keeps what they typed if there's a mistake to fix
+  function send(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
+  }
+
   if (state.ok) {
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className="rounded-2xl bg-teal/10 p-6 text-center">
-        <p className="font-bold text-teal">Thanks for reaching out!</p>
-        <p className="mt-1 text-sm text-navy/80">
+      <div ref={successRef} tabIndex={-1} role="status" className="rounded-2xl bg-[#146E6E] p-6 text-white">
+        <p className="text-2xl font-bold">Thanks for reaching out!</p>
+        <p className="mt-1">
           We&apos;ll be in touch soon to talk through sponsorship options.
         </p>
       </div>
@@ -32,8 +40,8 @@ export default function SponsorApplyForm() {
   const described = state.error ? "sponsor-error" : undefined;
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <p className="text-xs text-navy/70">
+    <form action={formAction} onSubmit={send} className="flex flex-col gap-5">
+      <p>
         Fields marked <span aria-hidden="true">*</span>
         <span className="sr-only">required</span> are required.
       </p>
@@ -64,13 +72,13 @@ export default function SponsorApplyForm() {
         <textarea name="message" rows={3} className={field} />
       </label>
       {state.error && (
-        <p id="sponsor-error" role="alert" className="text-sm font-semibold text-pink">
+        <p id="sponsor-error" role="alert" className="rounded-xl bg-[#FFE3D9] px-4 py-3 font-semibold text-[#7E2A11]">
           {state.error}
         </p>
       )}
       <button
         disabled={pending}
-        className="rounded-full bg-orange px-6 py-3 text-sm font-bold text-white shadow hover:opacity-90 disabled:opacity-60"
+        className={`${orangeButton} self-start`}
       >
         {pending ? "Submitting…" : "Send sponsor inquiry"}
       </button>

@@ -12,15 +12,15 @@ export default async function SignupPage({
   const error = typeof params.error === "string" ? params.error : null;
 
   return (
-    <div>
+    <div className="-mb-16 bg-[#001433] pb-24">
       <PageHeader
         title="Board Sign-Up"
         subtitle="Create an account, then wait for an owner to approve you as admin."
       />
       <div className="mx-auto max-w-md px-4 py-12">
-        <form action={signup} className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-8 shadow-sm">
+        <form action={signup} className="flex flex-col gap-4 rounded-[28px] bg-white p-8">
           {error && (
-            <p className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
+            <p role="alert" className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
               {error}
             </p>
           )}
@@ -30,7 +30,7 @@ export default async function SignupPage({
               type="text"
               name="full_name"
               required
-              className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+              className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm font-semibold text-navy">
@@ -39,7 +39,7 @@ export default async function SignupPage({
               type="email"
               name="email"
               required
-              className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+              className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
             />
           </label>
           <label className="flex flex-col gap-1 text-sm font-semibold text-navy">
@@ -49,7 +49,7 @@ export default async function SignupPage({
               name="password"
               required
               minLength={6}
-              className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+              className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
             />
           </label>
           <button
@@ -60,7 +60,7 @@ export default async function SignupPage({
           </button>
           <p className="text-center text-sm text-navy/70">
             Already have an account?{" "}
-            <Link href="/login" className="font-bold text-teal">
+            <Link href="/login" className="font-bold text-teal underline">
               Sign in
             </Link>
           </p>

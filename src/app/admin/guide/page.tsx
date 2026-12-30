@@ -41,8 +41,12 @@ export default function AdminGuidePage() {
             </li>
             <li>Add any chapter events that aren&apos;t on the LAMC calendar.</li>
             <li>
-              Past events move to the bottom of the Events page by themselves, and
-              scholarships disappear after their deadline. No cleanup needed.
+              Past events move out of the way by themselves. Yearly scholarships roll to next
+              year after their deadline, and the rest disappear. No cleanup needed.
+            </li>
+            <li>
+              Look at <Link href="/admin/scholarships" className="font-semibold text-orange underline">Scholarships</Link>.
+              Every Monday the site reads each scholarship&apos;s page. If it finds new dates, click <strong>Use these dates</strong>.
             </li>
           </ul>
         </Step>

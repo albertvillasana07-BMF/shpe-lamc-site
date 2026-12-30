@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PageHeader from "@/components/PageHeader";
+import BigHeader from "@/components/BigHeader";
+import OrangeBand from "@/components/OrangeBand";
+import { bigTitle } from "@/components/ui";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { SponsorRow } from "@/lib/types";
 
@@ -11,9 +12,9 @@ export const revalidate = 3600;
 const TIER_ORDER = ["Diamond", "Platinum", "Gold", "Silver"] as const;
 
 const TIER_STYLES: Record<string, { cols: string; logoHeight: string }> = {
-  Diamond: { cols: "grid-cols-1 sm:grid-cols-2", logoHeight: "h-24" },
-  Platinum: { cols: "grid-cols-2 sm:grid-cols-3", logoHeight: "h-20" },
-  Gold: { cols: "grid-cols-2 sm:grid-cols-3", logoHeight: "h-16" },
+  Diamond: { cols: "grid-cols-1 sm:grid-cols-2", logoHeight: "h-40" },
+  Platinum: { cols: "grid-cols-2 sm:grid-cols-3", logoHeight: "h-28" },
+  Gold: { cols: "grid-cols-2 sm:grid-cols-3", logoHeight: "h-20" },
   Silver: { cols: "grid-cols-3 sm:grid-cols-4", logoHeight: "h-12" },
 };
 
@@ -32,20 +33,26 @@ function SponsorLogo({ s, heightClass }: { s: SponsorRow; heightClass: string })
           {s.name}
         </div>
       )}
-      <span className="text-sm font-bold text-navy">{s.name}</span>
+      <span className="text-lg font-bold text-navy">{s.name}</span>
     </>
   );
   const cls =
-    "flex flex-col items-center gap-2 rounded-2xl border border-black/5 bg-white p-5 text-center shadow-sm";
+    "flex flex-col items-center gap-3 rounded-[26px] bg-white p-7 text-center";
 
   if (!s.website_url) return <div className={cls}>{inner}</div>;
   return (
-    <a href={s.website_url} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-orange`}>
+    <a href={s.website_url} target="_blank" rel="noopener noreferrer" className={`${cls} transition-transform hover:-translate-y-1 motion-reduce:hover:transform-none`}>
       {inner}
       <span className="sr-only"> website (opens in a new tab)</span>
     </a>
   );
 }
+
+const USES = [
+  ["Getting students there", "Travel and tickets for the National Convention and its career fair."],
+  ["Hands-on outreach", "Supplies for events like Magic of Science and Spring into STEM."],
+  ["Workshops", "Resume help, interview prep and time with working engineers."],
+];
 
 export const metadata: Metadata = { title: "Sponsors" };
 
@@ -64,62 +71,39 @@ export default async function SponsorsPage() {
   const untiered = rows.filter((s) => !TIER_ORDER.includes(s.tier as (typeof TIER_ORDER)[number]));
 
   return (
-    <div>
-      <PageHeader
-        title="Sponsors & Partners"
-        subtitle="Thank you to the companies supporting SHPE LAMC."
-      />
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        {rows.length === 0 ? (
-          <p className="text-navy/70">
-            We&apos;re building our sponsor list for this year — interested in
-            supporting SHPE LAMC? See below.
-          </p>
-        ) : (
-          <div className="flex flex-col gap-10">
-            {tiered.map(({ tier, sponsors: group }) => (
-              <div key={tier}>
-                <h2 className="mb-3 text-sm font-extrabold uppercase tracking-widest text-pink">
-                  {tier}
-                </h2>
-                <div className={`grid gap-4 ${TIER_STYLES[tier].cols}`}>
-                  {group.map((s) => (
-                    <SponsorLogo key={s.id} s={s} heightClass={TIER_STYLES[tier].logoHeight} />
-                  ))}
-                </div>
+    <div className="on-dark -mb-16 bg-[#001433] text-[17px] text-[#DCE9F6]">
+      <BigHeader title="Who backs us" intro="The companies helping our students get to conventions, workshops and careers." bg="#146E6E" line="#1F7A7A" />
+      <div className="mx-auto flex max-w-6xl flex-col gap-14 px-4 pb-24 pt-14">
+        {rows.length === 0 && <p className="text-2xl text-white">We&apos;re building our sponsor list for this year. You could be the first.</p>}
+        {tiered.map(({ tier, sponsors: group }) => (
+          <section key={tier} aria-label={`${tier} sponsors`}>
+            <h2 className={bigTitle}>{tier}</h2>
+            <div className={`mt-7 grid gap-5 ${TIER_STYLES[tier].cols}`}>
+              {group.map((s) => <SponsorLogo key={s.id} s={s} heightClass={TIER_STYLES[tier].logoHeight} />)}
+            </div>
+          </section>
+        ))}
+        {untiered.length > 0 && (
+          <section aria-label="Supporters">
+            <h2 className={bigTitle}>Supporters</h2>
+            <div className="mt-7 grid grid-cols-2 gap-5 sm:grid-cols-3">
+              {untiered.map((s) => <SponsorLogo key={s.id} s={s} heightClass="h-20" />)}
+            </div>
+          </section>
+        )}
+        <section aria-label="What sponsors support">
+          <h2 className={bigTitle}>Where it goes</h2>
+          <div className="mt-9 grid gap-8 md:grid-cols-3">
+            {USES.map(([title, text], i) => (
+              <div key={title} data-reveal className="border-t-[5px] pt-4" style={{ borderColor: ["#FF652F", "#72A9BE", "#3E9BE0"][i] }}>
+                <h3 className="text-2xl leading-tight text-white">{title}</h3>
+                <p className="mt-1.5">{text}</p>
               </div>
             ))}
-
-            {untiered.length > 0 && (
-              <div>
-                {tiered.length > 0 && (
-                  <h2 className="mb-3 text-sm font-extrabold uppercase tracking-widest text-pink">
-                    Supporters
-                  </h2>
-                )}
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  {untiered.map((s) => (
-                    <SponsorLogo key={s.id} s={s} heightClass="h-16" />
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
-        )}
-
-        <div className="mt-12 rounded-2xl border border-black/5 bg-white p-8 text-center shadow-sm">
-          <h2 className="mb-2 text-xl">Interested in becoming a sponsor?</h2>
-          <p className="mb-5 text-sm text-navy/80">
-            Partner with SHPE LAMC and support the next generation of engineers.
-          </p>
-          <Link
-            href="/sponsors/apply"
-            className="inline-block rounded-full bg-orange px-8 py-3 text-sm font-bold text-white shadow hover:opacity-90"
-          >
-            Sign Up as a Sponsor
-          </Link>
-        </div>
+        </section>
       </div>
+      <OrangeBand title="Your company can be here too" text="Partner with SHPE LAMC and meet the next class of engineers." href="/sponsors/apply" button="Become a sponsor" />
     </div>
   );
 }

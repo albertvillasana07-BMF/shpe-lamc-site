@@ -20,23 +20,23 @@ export default async function ResetPasswordPage({
     : "This reset link is invalid or has expired. Request a new one.";
 
   return (
-    <div>
+    <div className="-mb-16 bg-[#001433] pb-24">
       <PageHeader title="Set a new password" subtitle="Choose a new password for your account." />
       <div className="mx-auto max-w-md px-4 py-12">
         {linkError ? (
-          <div className="rounded-2xl border border-black/5 bg-white p-8 text-center shadow-sm">
+          <div className="rounded-[28px] bg-white p-8 text-center">
             <p className="text-sm font-semibold text-pink">{linkError}</p>
-            <a href="/login/forgot-password" className="mt-4 inline-block text-sm font-bold text-teal">
+            <a href="/login/forgot-password" className="mt-4 inline-block text-sm font-bold text-teal underline">
               Request a new reset link
             </a>
           </div>
         ) : (
           <form
             action={updatePassword}
-            className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-8 shadow-sm"
+            className="flex flex-col gap-4 rounded-[28px] bg-white p-8"
           >
             {error && (
-              <p className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
+              <p role="alert" className="rounded-lg bg-pink/10 px-3 py-2 text-sm font-semibold text-pink">
                 {error}
               </p>
             )}
@@ -47,7 +47,7 @@ export default async function ResetPasswordPage({
                 name="password"
                 required
                 minLength={6}
-                className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+                className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
               />
             </label>
             <label className="flex flex-col gap-1 text-sm font-semibold text-navy">
@@ -57,7 +57,7 @@ export default async function ResetPasswordPage({
                 name="confirm"
                 required
                 minLength={6}
-                className="rounded-lg border border-black/10 px-3 py-2 font-normal focus:border-orange focus:outline-none"
+                className="min-h-12 rounded-xl border px-3.5 py-2 text-base font-normal"
               />
             </label>
             <button

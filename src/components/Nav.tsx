@@ -119,7 +119,7 @@ export default function Nav() {
   };
 
   const isHere = (href: string) => pathname === href || (href === "/events" && pathname.startsWith("/events/"));
-  const top = `${css.press} flex h-10 items-center gap-1.5 whitespace-nowrap rounded-[10px] border-2 px-1.5 text-sm font-semibold min-[1200px]:px-2 min-[1200px]:text-[15px] xl:px-2.5 xl:text-base`;
+  const top = `${css.press} flex h-10 items-center gap-1.5 whitespace-nowrap rounded-[10px] border-2 px-1.5 text-sm font-semibold min-[1240px]:px-2 min-[1240px]:text-[15px] min-[1320px]:px-2.5 min-[1320px]:text-base`;
   const row = "flex w-full items-center justify-between py-3 text-left text-lg font-semibold";
 
   return (
@@ -150,7 +150,7 @@ export default function Nav() {
         </Link>
 
         {/* Wide screens: every section across the top */}
-        <nav aria-label="Main" className={`${instant ? css.instant : ""} mr-12 hidden nav:block`}>
+        <nav aria-label="Main" className={`${instant ? css.instant : ""} mr-14 hidden nav:block`}>
           <ul className="flex items-center gap-0.5">
             {NAV.map((item) => {
               if ("href" in item) {
@@ -214,7 +214,7 @@ export default function Nav() {
               </button>
             </li>
             <li className="ml-1.5" onPointerEnter={(e) => enter(e, null)}>
-              <Link href="/contact#contact" onClick={closeAll} className={`${css.press} flex h-10 items-center whitespace-nowrap rounded-full bg-orange-bright px-3.5 text-sm font-bold text-[#001433] hover:bg-[#ff7a4a] min-[1200px]:px-4 min-[1200px]:text-[15px] xl:text-base`}>
+              <Link href="/contact#contact" onClick={closeAll} className={`${css.press} flex h-10 items-center whitespace-nowrap rounded-full bg-orange-bright px-3.5 text-sm font-bold text-[#001433] hover:bg-[#ff7a4a] min-[1240px]:px-4 min-[1240px]:text-[15px] min-[1320px]:text-base`}>
                 Contact Us
               </Link>
             </li>

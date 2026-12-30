@@ -11,6 +11,7 @@ import SponsorStrip from "@/components/home/SponsorStrip";
 import { createPublicClient } from "@/lib/supabase/public";
 import { todayInLA } from "@/lib/dates";
 import { externalUrl } from "@/lib/externalUrl";
+import { NEXT_BIG_EVENT } from "@/lib/nextBigEvent";
 import { INTERNSHPE, applicationWindow } from "@/lib/internshpe";
 import type { HomeHighlightRow, SiteSettings, SlideshowPhotoRow, SponsorRow } from "@/lib/types";
 
@@ -26,9 +27,6 @@ const STATS = [
   { number: "240", label: "volunteer hours, give or take", color: "#8CC4DA" },
   { number: "10", label: "events, give or take", color: "#5AAEEB" },
 ];
-
-// The big orange section hides itself the day after the event. New event? Change it here.
-const NEXT_BIG_EVENT = { day: "2027-03-12", label: "Mar 12", name: "Spring into STEM", text: "Build a catapult, then check out RC cars, planes and a robot arm." };
 
 const PLACES = [
   { name: "MESA at LAMC", text: "Support for STEM transfer students", href: "https://lamission.edu/academics/pathways/shf/stem/mesa", bg: "#0070C0", fg: "#ffffff", Icon: IconSchool },

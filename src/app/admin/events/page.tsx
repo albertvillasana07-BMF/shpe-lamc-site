@@ -3,12 +3,15 @@ import type { EventRow, EventSuggestionRow } from "@/lib/types";
 import ImageUploadField from "@/components/ImageUploadField";
 import BookmarkletInstaller from "./BookmarkletInstaller";
 import {
+  approveAllSuggestions,
   approveSuggestion,
   createEvent,
   deleteEvent,
   dismissSuggestion,
   updateEvent,
 } from "./actions";
+import { todayInLA } from "@/lib/dates";
+import { tidyTitle } from "@/lib/tidyEvents";
 import SubmitButton from "@/components/SubmitButton";
 
 const input = "mt-1 w-full rounded-lg border px-3 py-2 font-normal text-navy";
@@ -93,7 +96,15 @@ export default async function AdminEventsPage() {
   const due = daysSince === null || daysSince >= 7;
 
   const rows = (events ?? []) as EventRow[];
-  const pending = (suggestions ?? []) as EventSuggestionRow[];
+  // Ones that already happened don't need a decision. Titles get cleaned up.
+  const today = todayInLA();
+  const pending = ((suggestions ?? []) as EventSuggestionRow[])
+    .filter((s) => !s.event_date || s.event_date >= today)
+    .map((s) => {
+      const { title, time } = tidyTitle(s.title, s.event_time);
+      return { ...s, title, event_time: time || null };
+    });
+  const postable = pending.filter((s) => s.event_date).length;
 
   return (
     <div>
@@ -109,7 +120,7 @@ export default async function AdminEventsPage() {
         </h2>
         <p
           className={`mt-2 w-fit rounded-full px-3 py-1 text-sm font-bold ${
-            due ? "bg-orange/10 text-orange" : "bg-teal/10 text-teal"
+            due ? "bg-orange/10 text-[#8E3012]" : "bg-teal/10 text-teal"
           }`}
         >
           {daysSince === null
@@ -145,6 +156,14 @@ export default async function AdminEventsPage() {
             <BookmarkletInstaller />
           </div>
         </details>
+
+        {postable > 1 && (
+          <form action={approveAllSuggestions} className="mt-5">
+            <SubmitButton className="rounded-full bg-teal px-6 py-2.5 text-sm font-bold text-white hover:opacity-90" pendingText="Posting…" doneText="✓ Posted">
+              Post all {postable} of these
+            </SubmitButton>
+          </form>
+        )}
 
         {pending.length > 0 && (
           <ul className="mt-5 flex flex-col gap-3">

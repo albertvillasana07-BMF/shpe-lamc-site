@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BigHeader from "@/components/BigHeader";
 import { DISCIPLINES } from "@/components/DisciplineBar";
+import { getDirectory } from "@/lib/directory";
 import { LOOKS, MAJORS } from "@/lib/majors";
 
 export const metadata: Metadata = {
@@ -9,7 +10,11 @@ export const metadata: Metadata = {
   description: "What nine kinds of engineers do, what they earn, and the jobs and companies to look up.",
 };
 
-export default function MajorsPage() {
+// Cached and rebuilt at most every 60 minutes, or right away when an admin saves a change.
+export const revalidate = 3600;
+
+export default async function MajorsPage() {
+  const { everyone } = await getDirectory();
   return (
     <div className="on-dark -mb-16 bg-[#001433] text-[#DCE9F6]">
       <BigHeader title="Pick your major" intro="What you'd work on, what it pays, and the jobs and companies to look up." bg="#001F5B" line="#12377F" />
@@ -17,6 +22,7 @@ export default function MajorsPage() {
         {MAJORS.map((m) => {
           const { Icon } = DISCIPLINES.find((d) => d.name === m.name)!;
           const look = LOOKS[m.look];
+          const names = everyone.filter((p) => p.field === m.slug).map((p) => p.name.split(" ")[0]);
           return (
             <li key={m.slug}>
               <Link
@@ -27,6 +33,7 @@ export default function MajorsPage() {
                 <Icon size={40} stroke={1.5} aria-hidden="true" />
                 <h2 className="mt-auto text-3xl font-extrabold tracking-tight">{m.name}</h2>
                 <p className="text-lg font-medium leading-snug">{m.tag}</p>
+                {names.length > 0 && <p className="font-bold">Talk to {new Intl.ListFormat("en", { type: "disjunction" }).format([...new Set(names)])}</p>}
               </Link>
             </li>
           );

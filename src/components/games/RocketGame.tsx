@@ -520,9 +520,9 @@ export default function RocketGame() {
             className="mx-auto mt-4 rounded-2xl border border-black/5 bg-white p-4 shadow-sm"
             style={{ maxWidth: `calc(80vh * ${W / H})` }}
           >
-            <h3 className="text-lg font-bold text-navy">
+            <h2 className="text-lg font-bold text-navy">
               <span aria-hidden="true">🛠️ </span>Hangar: pick your rocket
-            </h3>
+            </h2>
             <p className="text-xs text-navy/70">Your rocket on the launch pad updates as you pick.</p>
 
             <fieldset className="mt-3">

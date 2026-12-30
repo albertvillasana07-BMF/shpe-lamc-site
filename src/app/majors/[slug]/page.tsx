@@ -55,6 +55,35 @@ export default async function MajorPage({ params }: PageProps<"/majors/[slug]">)
       </section>
       <DisciplineBar current={slug} />
 
+      <section className={`${section}`}>
+        {people.length > 0 ? (
+          <>
+            <h2 className={h2}>People to connect with</h2>
+            <p className="mt-4 max-w-2xl text-xl">
+              {people.length === 1 ? `${first} is` : "They're"} in this major at LAMC. Say hi on LinkedIn or find {people.length === 1 ? "them" : "one of them"} at the next meeting.
+            </p>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {people.map((p, i) => (
+                <li key={p.id}><PersonCard person={p} color={COLORS[i % COLORS.length]} /></li>
+              ))}
+            </ul>
+            <p className="mt-8 text-xl">
+              <Link href="/contact" className={link} style={{ color: look.accent }}>Meet the board</Link>. Study it too?{" "}
+              <Link href="/members/add" className={link}>Add yourself</Link>
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className={h2}>Be the first</h2>
+            <p className="mt-5 max-w-2xl text-xl">
+              Nobody on our site lists this major yet. If it is yours, come put it on the map.{" "}
+              <Link href="/internshpe" className={link} style={{ color: look.accent }}>See InternSHPE</Link> or{" "}
+              <Link href="/members/add" className={link}>add yourself to the members page</Link>.
+            </p>
+          </>
+        )}
+      </section>
+
       <section className={section}>
         <h2 className={h2}>What you would work on</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
@@ -106,7 +135,7 @@ export default async function MajorPage({ params }: PageProps<"/majors/[slug]">)
         <p className="mt-4">Each one opens a live LinkedIn search for Los Angeles.</p>
       </section>
 
-      <section className={section}>
+      <section className={`${section} pb-24`}>
         <h2 className={h2}>Companies to know</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {major.companies.map(([name, url]) => (
@@ -123,32 +152,6 @@ export default async function MajorPage({ params }: PageProps<"/majors/[slug]">)
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className={`${section} pb-24`}>
-        {people.length > 0 ? (
-          <>
-            <h2 className={h2}>{people.length === 1 ? `Ask ${first} about it` : "Ask them about it"}</h2>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {people.map((p, i) => (
-                <li key={p.id}><PersonCard person={p} color={COLORS[i % COLORS.length]} /></li>
-              ))}
-            </ul>
-            <p className="mt-8 text-xl">
-              <Link href="/contact" className={link} style={{ color: look.accent }}>Meet the board</Link>. Study it too?{" "}
-              <Link href="/members/add" className={link}>Add yourself</Link>
-            </p>
-          </>
-        ) : (
-          <>
-            <h2 className={h2}>Be the first</h2>
-            <p className="mt-5 max-w-2xl text-xl">
-              Nobody on our site lists this major yet. If it is yours, come put it on the map.{" "}
-              <Link href="/internshpe" className={link} style={{ color: look.accent }}>See InternSHPE</Link> or{" "}
-              <Link href="/members/add" className={link}>add yourself to the members page</Link>.
-            </p>
-          </>
-        )}
       </section>
 
       <nav aria-label="Other majors" className="bg-black/30">

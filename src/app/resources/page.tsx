@@ -1,107 +1,53 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import BigHeader from "@/components/BigHeader";
+import OrangeBand from "@/components/OrangeBand";
+import ResourceFinder, { type Resource } from "@/components/ResourceFinder";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { ResourceRow } from "@/lib/types";
 
 // Cached and rebuilt at most every 30 minutes, or right away when an admin saves a change.
 export const revalidate = 1800;
 
+export const metadata: Metadata = { title: "Resources", description: "Transfer, money, study and career links for LAMC engineering students." };
 
-export const metadata: Metadata = { title: "Resources" };
+// Always-useful links. Files the board marks public in Admin show up above these.
+const LINKS: Omit<Resource, "id">[] = [
+  { group: "Transferring", title: "ASSIST", text: "Which LAMC classes count at each UC and CSU. Check it before you register.", url: "https://assist.org" },
+  { group: "Transferring", title: "Cal State Apply", text: "One application for every CSU.", url: "https://www.calstate.edu/apply" },
+  { group: "Transferring", title: "UC transfer admission", text: "Requirements, dates and the UC application.", url: "https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/preparing-to-transfer/" },
+  { group: "Transferring", title: "MESA at LAMC", text: "Support, a community and advising for STEM transfer students.", url: "https://lamission.edu/academics/pathways/shf/stem/mesa" },
+  { group: "Paying for it", title: "FAFSA", text: "Start here every year. Most aid and scholarships ask for it.", url: "https://studentaid.gov/h/apply-for-aid/fafsa" },
+  { group: "Paying for it", title: "California Student Aid Commission", text: "Cal Grants and the California Dream Act Application.", url: "https://www.csac.ca.gov" },
+  { group: "Studying", title: "Khan Academy", text: "Free calculus, physics and chemistry lessons with practice.", url: "https://www.khanacademy.org" },
+  { group: "Studying", title: "PhET simulations", text: "Play with circuits, forces and waves until they make sense.", url: "https://phet.colorado.edu" },
+  { group: "Studying", title: "Desmos", text: "Free graphing calculator in your browser.", url: "https://www.desmos.com/calculator" },
+  { group: "Getting hired", title: "SHPE National", text: "Membership, scholarships and the National Convention.", url: "https://shpe.org" },
+  { group: "Getting hired", title: "O*NET", text: "Look up any job: what you'd do, what it pays, what you need.", url: "https://www.onetonline.org" },
+];
 
 export default async function PublicResourcesPage() {
   const supabase = createPublicClient();
+  // The database already limits visitors to public files. The filter just makes it clear.
+  const { data } = await supabase.from("resources").select("*").eq("is_public", true).order("title", { ascending: true });
 
-  // RLS already restricts anonymous/public visitors to rows where
-  // is_public = true, but we filter explicitly too for clarity.
-  const { data: resources } = await supabase
-    .from("resources")
-    .select("*")
-    .eq("is_public", true)
-    .order("category", { ascending: true })
-    .order("title", { ascending: true });
-
-  const rows = (resources ?? []) as ResourceRow[];
-
-  const withLinks = await Promise.all(
-    rows.map(async (r) => {
-      if (!r.file_url) return { ...r, openUrl: null, downloadUrl: null };
-      const [openSigned, downloadSigned] = await Promise.all([
+  const files = await Promise.all(
+    ((data ?? []) as ResourceRow[]).map(async (r): Promise<Resource | null> => {
+      if (!r.file_url) return null;
+      const [open, download] = await Promise.all([
         supabase.storage.from("resources").createSignedUrl(r.file_url, 7200),
-        supabase.storage
-          .from("resources")
-          .createSignedUrl(r.file_url, 7200, { download: true }),
+        supabase.storage.from("resources").createSignedUrl(r.file_url, 7200, { download: true }),
       ]);
-      return {
-        ...r,
-        openUrl: openSigned.data?.signedUrl ?? null,
-        downloadUrl: downloadSigned.data?.signedUrl ?? null,
-      };
+      if (!open.data) return null;
+      return { id: r.id, title: r.title, text: r.description ?? "", group: r.category?.trim() || "From the chapter", url: open.data.signedUrl, download: download.data?.signedUrl ?? null };
     })
   );
-
-  const groups = new Map<string, typeof withLinks>();
-  for (const r of withLinks) {
-    const key = r.category?.trim() || "General";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key)!.push(r);
-  }
+  const list = [...files.filter((f): f is Resource => f !== null), ...LINKS.map((l) => ({ ...l, id: l.url }))];
 
   return (
-    <div>
-      <PageHeader
-        title="Resources"
-        subtitle="Public documents and links from SHPE LAMC — open to everyone, no login required."
-      />
-      <div className="mx-auto max-w-4xl px-4 py-12">
-        {withLinks.length === 0 ? (
-          <p className="text-navy/70">
-            No public resources are posted yet — check back soon.
-          </p>
-        ) : (
-          <div className="flex flex-col gap-10">
-            {Array.from(groups.entries()).map(([category, items]) => (
-              <div key={category}>
-                <h2 className="mb-4 text-sm font-extrabold uppercase tracking-widest text-pink">
-                  {category}
-                </h2>
-                <div className="flex flex-col gap-3">
-                  {items.map((r) => (
-                    <div
-                      key={r.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/5 bg-white p-4 shadow-sm"
-                    >
-                      <div>
-                        <p className="flex items-center gap-2 font-bold text-navy">
-                          <span aria-hidden="true">📄</span>
-                          {r.title}
-                        </p>
-                        {r.description && (
-                          <p className="mt-1 text-sm text-navy/70">
-                            {r.description}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex gap-4">
-                        {r.openUrl && (
-                          <a href={r.openUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-orange">
-                            Open<span className="sr-only"> {r.title} (opens in a new tab)</span>
-                          </a>
-                        )}
-                        {r.downloadUrl && (
-                          <a href={r.downloadUrl} className="text-sm font-semibold text-navy/70 hover:text-orange">
-                            Download<span className="sr-only"> {r.title}</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+    <div className="on-dark -mb-16 bg-[#001433] text-[17px] text-[#DCE9F6]">
+      <BigHeader title="Stuff that helps" intro="Transferring, paying for it, passing your classes and getting hired. No login needed." bg="#0063B0" line="#1470B8" />
+      <ResourceFinder list={list} />
+      <OrangeBand title="Looking for money?" text="Scholarships are on their own page, sorted by what's open now." href="/scholarships" button="See scholarships" />
     </div>
   );
 }
