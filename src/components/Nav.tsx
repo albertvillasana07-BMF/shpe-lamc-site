@@ -14,11 +14,14 @@ const links = [
   { href: "/events", label: "Events" },
   { href: "/internshpe", label: "InternSHPE" },
   { href: "/internshpe/meet", label: "Meet the InternSHPEs" },
+  { href: "/members", label: "Members" },
+  { href: "/majors", label: "Explore Majors" },
   { href: "/join", label: "Join" },
   { href: "/resources", label: "Resources" },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/scholarships", label: "Scholarships" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Board and Contact" },
+  { href: "/alumni", label: "Past Boards and Alumni" },
 ];
 
 export default function Nav() {
@@ -112,13 +115,13 @@ export default function Nav() {
         hidden={!open}
         className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy-light"
       >
-        <ul className="mx-auto max-w-6xl px-4 py-2">
+        <ul className="mx-auto max-w-6xl px-4 py-2 md:columns-2 md:gap-x-10">
           {links.map((l) => {
             // "/" and "/internshpe" have other pages under them, so they need an exact match
             const active =
               l.href === "/" || l.href === "/internshpe" ? pathname === l.href : pathname.startsWith(l.href);
             return (
-              <li key={l.href} className="border-b border-white/10 last:border-b-0">
+              <li key={l.href} className="break-inside-avoid border-b border-white/10">
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
@@ -132,7 +135,7 @@ export default function Nav() {
               </li>
             );
           })}
-          <li className="border-t border-white/10">
+          <li className="break-inside-avoid border-b border-white/10">
             <button
               type="button"
               onClick={() => {

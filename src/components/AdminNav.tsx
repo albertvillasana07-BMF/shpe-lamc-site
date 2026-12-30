@@ -4,7 +4,8 @@ import { signout } from "@/app/signout/actions";
 const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/events", label: "Events" },
-  { href: "/admin/members", label: "Members" },
+  { href: "/admin/members", label: "Sign-ups" },
+  { href: "/admin/directory", label: "Members Page" },
   { href: "/admin/board", label: "Board" },
   { href: "/admin/intern-applications", label: "Intern Applications" },
   { href: "/admin/interns", label: "InternSHPEs" },

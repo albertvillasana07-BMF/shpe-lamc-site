@@ -63,7 +63,7 @@ export default function AdminGuidePage() {
               add new ones.
             </li>
             <li>
-              <Link href="/admin/members" className="font-semibold text-orange underline">Members</Link>:
+              <Link href="/admin/members" className="font-semibold text-orange underline">Sign-ups</Link>:
               use <strong>Download members</strong> for email blasts or SHPE National reports.
             </li>
           </ul>
@@ -83,6 +83,28 @@ export default function AdminGuidePage() {
             <li>
               The dates are in the code, in <strong>src/lib/internshpe.ts</strong>. Update them every
               year. The form opens and closes by itself on those days.
+            </li>
+          </ul>
+        </Step>
+
+        <Step title="Members page, majors and past boards">
+          <ul>
+            <li>
+              <Link href="/admin/directory" className="font-semibold text-orange underline">Members Page</Link>:
+              people send themselves in with <strong>Add me</strong>. Check the major and approve them.
+              If somebody asks to come off, use <strong>Take off the site</strong>.
+            </li>
+            <li>
+              When a new board takes over, add the old officers there as <strong>Past board member</strong> with
+              their role and year (like 2026–27) <strong>before</strong> you change the Board page.
+            </li>
+            <li>
+              On <Link href="/admin/board" className="font-semibold text-orange underline">Board</Link>, set each
+              officer&apos;s major so they show up on that major&apos;s page.
+            </li>
+            <li>
+              The words, jobs and companies on the majors pages are in the code, in <strong>src/lib/majors.ts</strong>.
+              Pay comes from the Bureau of Labor Statistics, which updates it once a year.
             </li>
           </ul>
         </Step>
@@ -138,7 +160,7 @@ export default function AdminGuidePage() {
           <ul>
             <li>
               The board inbox gets an email when someone joins, when someone applies for
-              InternSHPE, when a sponsor fills out the sponsor form, and a Monday reminder to import LAMC events.
+              InternSHPE or the Members page, when a sponsor fills out the sponsor form, and a Monday reminder to import LAMC events.
             </li>
             <li>
               To change which inbox gets alerts, update <strong>NOTIFY_EMAIL</strong> in

@@ -113,6 +113,8 @@ export type BoardMemberRow = {
   linkedin_url: string | null;
   sort_order: number;
   created_at: string;
+  /** Added in migration 007 */
+  field?: string | null;
 };
 
 export type HomeHighlightRow = {
@@ -167,4 +169,38 @@ export type InternRow = {
   photo_url: string | null;
   is_live: boolean;
   updated_at: string;
+};
+
+export type DirectoryKind = "member" | "past-board" | "alumni";
+
+export type DirectoryRequestRow = {
+  id: string;
+  full_name: string;
+  email: string;
+  kind: DirectoryKind;
+  field: string;
+  other_major: string | null;
+  role: string | null;
+  years: string | null;
+  now_at: string | null;
+  linkedin_url: string | null;
+  photo: string | null;
+  status: "pending" | "approved";
+  created_at: string;
+};
+
+export type DirectoryPersonRow = {
+  id: string;
+  request_id: string | null;
+  full_name: string;
+  kind: DirectoryKind;
+  field: string;
+  other_major: string | null;
+  role: string | null;
+  years: string | null;
+  now_at: string | null;
+  bio: string | null;
+  linkedin_url: string | null;
+  photo_url: string | null;
+  created_at: string;
 };

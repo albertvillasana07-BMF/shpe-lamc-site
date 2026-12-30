@@ -6,7 +6,8 @@ import { createLofiPlayer, type LofiPlayer } from "@/lib/fun/lofiEngine";
 const SEEN_KEY = "shpe-music-seen";
 
 /**
- * Small music button in the corner. Music only starts when someone clicks it
+ * Small music button: in the header on computers, so it never covers the page,
+ * and in the bottom corner on phones. Music only starts when someone clicks it
  * (browsers block auto-play, and it's better for screen reader users).
  * Lives in the main layout, so it keeps playing between pages.
  */
@@ -81,7 +82,7 @@ export default function MusicPlayer() {
   }
 
   return (
-    <div className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-4 md:left-4 md:right-auto ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
+    <div className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-end gap-2 transition-opacity md:bottom-auto md:right-[calc(max(1rem,50vw-35rem)+4.25rem)] md:top-[17px] md:z-[55] ${gameActive ? "pointer-events-none opacity-0" : ""}`}>
       <div className={`on-dark flex items-center gap-2 rounded-full bg-navy p-1 text-white shadow-lg ring-1 ring-white/10 ${playing ? "pr-3" : ""}`}>
         <button
           type="button"

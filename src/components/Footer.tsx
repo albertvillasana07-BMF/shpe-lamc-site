@@ -1,6 +1,7 @@
 import Link from "next/link";
-import DisciplineBar from "@/components/DisciplineBar";
+import { DisciplineStrip } from "@/components/DisciplineBar";
 import SecretGame from "@/components/SecretGame";
+import { CHAPTER_EMAIL } from "@/lib/chapter";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { SiteSettings } from "@/lib/types";
 
@@ -13,14 +14,14 @@ export default async function Footer() {
     .single();
   const settings = data as Pick<SiteSettings, "chapter_email" | "instagram_handle"> | null;
 
-  const email = settings?.chapter_email;
+  const email = settings?.chapter_email || CHAPTER_EMAIL;
   const instagram = settings?.instagram_handle;
 
   return (
     <footer className="mt-16">
       {/* Psst: the discipline bar is secretly a button that opens a mini game */}
       <SecretGame>
-        <DisciplineBar size="sm" />
+        <DisciplineStrip />
       </SecretGame>
       <div className="on-dark bg-navy px-4 py-8 text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 md:flex-row md:items-center">
@@ -33,13 +34,9 @@ export default async function Footer() {
           <div className="text-sm text-white/80 md:text-right">
             <p>
               Email:{" "}
-              {email ? (
-                <a href={`mailto:${email}`} className="font-semibold text-gold underline-offset-2 hover:underline">
-                  {email}
-                </a>
-              ) : (
-                <span className="font-semibold text-gold">[chapter email]</span>
-              )}
+              <a href={`mailto:${email}`} className="font-semibold text-gold underline-offset-2 hover:underline">
+                {email}
+              </a>
             </p>
             <p>
               Instagram:{" "}

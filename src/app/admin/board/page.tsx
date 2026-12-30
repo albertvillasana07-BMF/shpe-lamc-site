@@ -2,7 +2,22 @@ import { createClient } from "@/lib/supabase/server";
 import type { BoardMemberRow } from "@/lib/types";
 import ImageUploadField from "@/components/ImageUploadField";
 import { createBoardMember, deleteBoardMember, updateBoardMember } from "./actions";
+import { FIELDS } from "@/lib/majors";
 import SubmitButton from "@/components/SubmitButton";
+
+function MajorField({ value }: { value?: string | null }) {
+  return (
+    <label className="text-sm font-semibold text-navy">
+      Major (puts them on that major&apos;s page)
+      <select name="field" defaultValue={value ?? ""} className="mt-1 w-full rounded-lg border px-3 py-2 font-normal text-navy">
+        <option value="">Not set</option>
+        {FIELDS.map((f) => (
+          <option key={f.key} value={f.key}>{f.label}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
 
 export default async function AdminBoardPage() {
   const supabase = await createClient();
@@ -12,6 +27,7 @@ export default async function AdminBoardPage() {
     .order("sort_order", { ascending: true });
 
   const rows = (members ?? []) as BoardMemberRow[];
+  const hasMajor = rows.some((r) => "field" in r);
 
   return (
     <div>
@@ -65,6 +81,7 @@ export default async function AdminBoardPage() {
             className="mt-1 w-full font-normal text-navy rounded-lg border px-3 py-2"
           />
         </label>
+        {hasMajor && <MajorField />}
         <SubmitButton className="w-fit rounded-full bg-orange px-6 py-2 text-sm font-bold text-white hover:opacity-90 md:col-span-2" pendingText="Adding…" doneText="✓ Added">
 Add Board Member
 </SubmitButton>
@@ -140,6 +157,7 @@ Add Board Member
                   className="mt-1 w-full font-normal text-navy rounded-lg border px-3 py-2"
                 />
               </label>
+              {hasMajor && <MajorField value={m.field} />}
               <div className="flex gap-3 md:col-span-2">
                 <SubmitButton className="w-fit rounded-full bg-navy px-6 py-2 text-sm font-bold text-white hover:opacity-90" pendingText="Saving…" doneText="✓ Saved">
 Save changes

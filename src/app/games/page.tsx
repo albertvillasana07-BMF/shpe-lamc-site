@@ -34,7 +34,7 @@ export default function GamesPage() {
                 className="group flex h-full flex-col rounded-2xl border border-black/5 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
               >
                 <span className="text-4xl" aria-hidden="true">{g.emoji}</span>
-                <span className="mt-3 w-fit rounded-full bg-orange/10 px-3 py-0.5 text-xs font-bold text-orange">
+                <span className="mt-3 w-fit rounded-full bg-orange/10 px-3 py-0.5 text-xs font-bold text-[#9A3412]">
                   {g.tag}
                 </span>
                 <h2 className="mt-2 text-2xl text-navy group-hover:underline">{g.title}</h2>

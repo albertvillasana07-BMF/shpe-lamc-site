@@ -23,9 +23,10 @@ function subscribeReducedMotion(cb: () => void) {
   return () => mq.removeEventListener("change", cb);
 }
 
-export default function PhotoSlideshow({ photos }: { photos?: Photo[] }) {
+export default function PhotoSlideshow({ photos, onDark = false }: { photos?: Photo[]; onDark?: boolean }) {
   const slides = photos && photos.length > 0 ? photos : FALLBACK_PHOTOS;
   const [index, setIndex] = useState(0);
+  const control = onDark ? "border-white/70 text-white hover:bg-white/10" : "border-navy/60 text-navy hover:bg-navy/5";
   // People with "reduce motion" turned on start with the slideshow paused
   const reduceMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -97,7 +98,7 @@ export default function PhotoSlideshow({ photos }: { photos?: Photo[] }) {
           <button
             type="button"
             onClick={() => go(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/60 text-navy hover:bg-navy/5"
+            className={`flex h-11 w-11 items-center justify-center rounded-full border ${control}`}
           >
             <span aria-hidden="true">‹</span>
             <span className="sr-only">Previous photo</span>
@@ -105,7 +106,7 @@ export default function PhotoSlideshow({ photos }: { photos?: Photo[] }) {
           <button
             type="button"
             onClick={() => setUserPlaying(!playing)}
-            className="flex h-11 items-center justify-center gap-2 rounded-full border border-navy/60 px-4 text-sm font-semibold text-navy hover:bg-navy/5"
+            className={`flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-semibold ${control}`}
           >
             <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
             {playing ? "Pause slideshow" : "Play slideshow"}
@@ -113,7 +114,7 @@ export default function PhotoSlideshow({ photos }: { photos?: Photo[] }) {
           <button
             type="button"
             onClick={() => go(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/60 text-navy hover:bg-navy/5"
+            className={`flex h-11 w-11 items-center justify-center rounded-full border ${control}`}
           >
             <span aria-hidden="true">›</span>
             <span className="sr-only">Next photo</span>

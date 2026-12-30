@@ -46,3 +46,15 @@
   .sway, .drop, .badge { animation: none; }
   .badge:hover .lean { transform: none; }
 }
+
+/* Big icons on the majors pages draw themselves in */
+.draw path { stroke-dasharray: 90; animation: draw 2s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+
+/* Moving sponsor names on the homepage */
+.roll { animation: roll 26s linear infinite; }
+.paused { animation-play-state: paused; }
+@keyframes roll { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) {
+  .draw path, .roll { animation: none; }
+}

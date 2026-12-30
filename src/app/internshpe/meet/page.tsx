@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DisciplineBar from "@/components/DisciplineBar";
+import { BadgeWall } from "@/components/Badge";
 import InternBadge from "@/components/internshpe/InternBadge";
 import css from "@/components/internshpe/internshpe.module.css";
 import { INTERNSHPE, INTERN_ROLES } from "@/lib/internshpe";
@@ -44,11 +45,11 @@ export default async function MeetInternShpesPage() {
       </section>
       <DisciplineBar />
 
-      <div className="mx-auto grid max-w-6xl justify-center gap-x-10 gap-y-14 overflow-hidden px-4 pb-24 pt-10 [grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),330px))]">
+      <BadgeWall>
         {INTERN_ROLES.map((r, i) => (
           <InternBadge key={r.key} role={r} intern={interns.find((x) => x.role === r.key) ?? null} delay={(i % 3) * 0.15} />
         ))}
-      </div>
+      </BadgeWall>
 
       <section className="bg-orange-bright text-[#001433]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-12">

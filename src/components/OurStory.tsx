@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { SiteSettings } from "@/lib/types";
 
 export const DEFAULT_STORY_TEXT = `SHPE at Los Angeles Mission College was brought back to life by Vincent Esparza, who restarted the chapter as its president. Because of his work, LAMC engineering students once again have a home for mentorship, community, and a real path into the field.
@@ -39,97 +40,50 @@ function PersonIcon({ size }: { size: number }) {
   );
 }
 
-function EventCard({
-  title,
-  text,
-  imageUrl,
-  imageAlt,
-  tint,
-}: {
-  title: string;
-  text: string;
-  imageUrl: string | null | undefined;
-  imageAlt: string | null | undefined;
-  tint: string;
-}) {
+const h2 = "text-[clamp(2.4rem,6vw,4.75rem)] font-extrabold leading-none tracking-tight text-white";
+
+/** How Vincent brought the chapter back */
+export default function OurStory({ settings }: { settings: SiteSettings | null }) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm">
-      <div className={`relative aspect-[16/9] w-full ${tint}`}>
-        {imageUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img loading="lazy" decoding="async"
-            src={imageUrl}
-            alt={imageAlt ?? ""}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )}
+    <section aria-labelledby="our-story-heading" className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-24 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14">
+      <figure className="max-w-[380px]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy-light text-white/80">
+          {settings?.founder_image_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img loading="lazy" decoding="async"
+              src={settings.founder_image_url}
+              alt={settings.founder_image_alt || "Vincent Esparza"}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <PersonIcon size={56} />
+            </div>
+          )}
+        </div>
+        <figcaption className="mt-3.5">
+          <span className="block text-[22px] font-bold text-white">Vincent Esparza</span>
+          <span className="block text-orange-bright">Restarted SHPE LAMC</span>
+        </figcaption>
+      </figure>
+      <div>
+        <h2 id="our-story-heading" className={`${h2} mb-7`}>One student brought this chapter back.</h2>
+        <Paragraphs text={settings?.story_text || DEFAULT_STORY_TEXT} className="mb-4 text-lg leading-relaxed text-[#DCE7F5] sm:text-xl" />
+        <p className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-xl font-bold text-orange-bright">
+          <Link href="/alumni" className="underline underline-offset-4">See past boards and alumni</Link>
+          <Link href="/members" className="underline underline-offset-4">Find members</Link>
+        </p>
       </div>
-      <div className="p-4">
-        <h3 className="text-lg text-navy">{title}</h3>
-        <p className="mt-1 text-sm text-navy/80">{text}</p>
-      </div>
-    </article>
+    </section>
   );
 }
 
-export default function OurStory({ settings }: { settings: SiteSettings | null }) {
-  const storyText = settings?.story_text || DEFAULT_STORY_TEXT;
-  const builderText = settings?.builder_text || DEFAULT_BUILDER_TEXT;
-
+/** A note from the president who built the site */
+export function BuiltForNext({ settings }: { settings: SiteSettings | null }) {
   return (
-    <section aria-labelledby="our-story-heading" className="mx-auto max-w-6xl px-4 py-14">
-      <h2 id="our-story-heading" className="mb-8 text-3xl text-navy md:text-4xl">
-        Our story
-      </h2>
-
-      <div className="grid gap-8 md:grid-cols-[240px_1fr]">
-        <figure className="max-w-[240px]">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-navy/10 text-navy/70">
-            {settings?.founder_image_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img loading="lazy" decoding="async"
-                src={settings.founder_image_url}
-                alt={settings.founder_image_alt || "Vincent Esparza"}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center">
-                <PersonIcon size={56} />
-              </div>
-            )}
-          </div>
-          <figcaption className="mt-3">
-            <span className="block text-xl font-bold text-navy">Vincent Esparza</span>
-            <span className="block text-sm font-semibold text-red">
-              Restarted <span className="font-shpe">SHPE</span> LAMC
-            </span>
-          </figcaption>
-        </figure>
-
-        <div className="max-w-2xl">
-          <Paragraphs text={storyText} className="mb-4 text-lg leading-relaxed text-navy/80" />
-        </div>
-      </div>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <EventCard
-          title="Magic of Science"
-          text={settings?.mos_text || DEFAULT_MOS_TEXT}
-          imageUrl={settings?.mos_image_url}
-          imageAlt={settings?.mos_image_alt}
-          tint="bg-orange/10"
-        />
-        <EventCard
-          title="Spring into STEM"
-          text={settings?.sis_text || DEFAULT_SIS_TEXT}
-          imageUrl={settings?.sis_image_url}
-          imageAlt={settings?.sis_image_alt}
-          tint="bg-teal/10"
-        />
-      </div>
-
-      <div className="on-dark mt-10 grid gap-6 rounded-2xl bg-navy p-6 text-white sm:grid-cols-[auto_1fr] md:p-8">
-        <div className="h-24 w-24 overflow-hidden rounded-full bg-navy-light text-white/80">
+    <section aria-labelledby="built-heading" className="mx-auto max-w-6xl px-4 pt-24">
+      <div data-reveal className="grid items-center gap-7 rounded-[32px] bg-navy p-7 text-white sm:grid-cols-[auto_1fr] sm:p-10">
+        <div className="h-32 w-32 overflow-hidden rounded-full bg-navy-light text-white/80 md:h-44 md:w-44">
           {settings?.builder_image_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img loading="lazy" decoding="async"
@@ -143,14 +97,10 @@ export default function OurStory({ settings }: { settings: SiteSettings | null }
             </div>
           )}
         </div>
-        <div className="max-w-2xl">
-          <h3 className="text-2xl text-white">Built for the chapters that come next</h3>
-          <div className="mt-3">
-            <Paragraphs text={builderText} className="mb-3 leading-relaxed text-white/90" />
-          </div>
-          <p className="mt-2 text-sm font-semibold text-orange-bright">
-            {settings?.builder_signature || DEFAULT_BUILDER_SIGNATURE}
-          </p>
+        <div>
+          <h2 id="built-heading" className="mb-3.5 text-[clamp(1.8rem,4vw,2.4rem)] font-extrabold leading-tight">Built for the chapters that come next</h2>
+          <Paragraphs text={settings?.builder_text || DEFAULT_BUILDER_TEXT} className="mb-3 text-lg leading-relaxed text-[#DCE7F5]" />
+          <p className="mt-2 font-bold text-orange-bright">{settings?.builder_signature || DEFAULT_BUILDER_SIGNATURE}</p>
         </div>
       </div>
     </section>

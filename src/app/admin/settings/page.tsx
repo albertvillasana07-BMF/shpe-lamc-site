@@ -71,7 +71,7 @@ export default async function AdminSettingsPage() {
         <Section title="Homepage">
           <ImageUploadField
             name="hero_image_url"
-            label="Banner image"
+            label="Banner (shows whole, in About Us)"
             folder="homepage"
             defaultValue={s?.hero_image_url}
             aspect={16 / 9}
@@ -83,7 +83,7 @@ export default async function AdminSettingsPage() {
             description so screen reader users get the same message.
           </p>
           <label className={labelCls}>
-            Text under the banner
+            Text under the big headline
             <textarea
               name="hero_subtitle"
               defaultValue={s?.hero_subtitle ?? ""}

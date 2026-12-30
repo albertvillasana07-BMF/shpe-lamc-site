@@ -118,6 +118,7 @@ export default function ImageCropModal({
             onCropComplete={onCropComplete}
             cropperProps={{
               tabIndex: 0,
+              role: "application",
               "aria-label": "Crop area. Use the arrow keys to move the photo.",
             }}
           />
